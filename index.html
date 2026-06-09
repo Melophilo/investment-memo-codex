@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Investment Committee Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">IC</div>
+          <div>
+            <h1>Investment Committee Agent</h1>
+            <p>Multi-agent memo builder for public and private companies.</p>
+          </div>
+        </div>
+
+        <form id="runForm" class="control-panel">
+          <label class="field">
+            <span>Company name</span>
+            <input id="company" name="company" type="text" placeholder="Example: Datadog, Inc." required />
+          </label>
+
+          <div class="field">
+            <span>Company type</span>
+            <div class="segmented" role="radiogroup" aria-label="Company type">
+              <label><input type="radio" name="companyType" value="public" checked /> Public</label>
+              <label><input type="radio" name="companyType" value="private" /> Private</label>
+            </div>
+          </div>
+
+          <label class="toggle">
+            <input id="onlineResearch" name="onlineResearch" type="checkbox" checked />
+            <span>Run online research</span>
+          </label>
+
+          <label class="dropzone" id="dropzone">
+            <input id="documents" name="documents" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.xlsx,.xlsm" />
+            <span class="drop-icon" aria-hidden="true">+</span>
+            <strong>Upload source documents</strong>
+            <small>CIM, 10-K, investor deck text exports, transcripts, CSV, XLSX, DOCX, or PDF.</small>
+          </label>
+
+          <div id="fileList" class="file-list" aria-live="polite"></div>
+
+          <button class="primary" type="submit">
+            <span>Run IC workflow</span>
+          </button>
+        </form>
+      </aside>
+
+      <section class="workspace">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Research workflow</p>
+            <h2 id="workspaceTitle">Ready for a company</h2>
+          </div>
+          <div class="actions">
+            <button id="copyMemo" class="icon-button" type="button" title="Copy memo" disabled>Copy</button>
+            <button id="downloadMemo" class="icon-button" type="button" title="Download memo" disabled>Download</button>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <div><strong id="docCount">0</strong><span>Documents</span></div>
+          <div><strong id="sourceCount">0</strong><span>Research sources</span></div>
+          <div><strong id="agentCount">6</strong><span>Agents</span></div>
+          <div><strong id="memoState">Idle</strong><span>Status</span></div>
+        </div>
+
+        <div id="progress" class="progress hidden">
+          <div class="bar"><span></span></div>
+          <p id="progressText">Starting workflow...</p>
+        </div>
+
+        <section class="agents" aria-label="Agent outputs">
+          <article class="agent" data-agent="1">
+            <div class="agent-head"><span>1</span><h3>Company Extraction</h3></div>
+            <p>Waiting for run.</p>
+          </article>
+          <article class="agent" data-agent="2">
+            <div class="agent-head"><span>2</span><h3>Industry Analysis</h3></div>
+            <p>Waiting for run.</p>
+          </article>
+          <article class="agent" data-agent="3">
+            <div class="agent-head"><span>3</span><h3>Risk Identification</h3></div>
+            <p>Waiting for run.</p>
+          </article>
+          <article class="agent" data-agent="4">
+            <div class="agent-head"><span>4</span><h3>Investment Thesis</h3></div>
+            <p>Waiting for run.</p>
+          </article>
+          <article class="agent" data-agent="5">
+            <div class="agent-head"><span>5</span><h3>Challenge Review</h3></div>
+            <p>Waiting for run.</p>
+          </article>
+          <article class="agent" data-agent="6">
+            <div class="agent-head"><span>6</span><h3>Final IC Memo</h3></div>
+            <p>Waiting for run.</p>
+          </article>
+        </section>
+
+        <section class="memo-section">
+          <div class="section-header">
+            <h2>Investment Committee Package</h2>
+            <p id="networkStatus">Run the workflow to generate a memo.</p>
+          </div>
+          <pre id="memoOutput" class="memo-output">No memo generated yet.</pre>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
